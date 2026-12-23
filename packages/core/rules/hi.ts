@@ -40,8 +40,7 @@ export const hiRules: LanguageRule = {
     },
     {
       regex: matchWord("फोल्डर(?:ों)?"),
-      message:
-        "Write `फ़ोल्डर` with a nukta, as in the rest of the Hindi docs.",
+      message: "Write `फ़ोल्डर` with a nukta, as in the rest of the Hindi docs.",
     },
     {
       regex: matchWord("संपादक"),
