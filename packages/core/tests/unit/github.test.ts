@@ -12,13 +12,13 @@ describe("parsePullRequest", () => {
 
   test("parses a pull request URL", () => {
     expect(
-      parsePullRequest("https://github.com/withastro/starlight/pull/42/files"),
+      parsePullRequest("https://github.com/withastro/starlight/pull/42/files")
     ).toEqual({ number: 42, owner: "withastro", repo: "starlight" });
   });
 
   test("throws for an invalid input", () => {
     expect(() => parsePullRequest("not a pull request")).toThrow(
-      "Invalid pull request",
+      "Invalid pull request"
     );
   });
 });

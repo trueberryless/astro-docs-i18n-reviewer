@@ -1,9 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  getHeadingStructureComments,
-  getHeadings,
-} from "../../libs/headings";
+import { getHeadingStructureComments, getHeadings } from "../../libs/headings";
 
 describe("getHeadings", () => {
   test("returns headings with their level and line", () => {
@@ -58,7 +55,7 @@ describe("getHeadings", () => {
 describe("getHeadingStructureComments", () => {
   test("returns no comments for matching structures", () => {
     expect(
-      getHeadingStructureComments("## A\n### B", "## X\n### Y", "file.md"),
+      getHeadingStructureComments("## A\n### B", "## X\n### Y", "file.md")
     ).toEqual([]);
   });
 
@@ -66,7 +63,7 @@ describe("getHeadingStructureComments", () => {
     const comments = getHeadingStructureComments(
       "## A\n### B\n### C",
       "## X\n### Y",
-      "file.md",
+      "file.md"
     );
 
     expect(comments).toHaveLength(1);

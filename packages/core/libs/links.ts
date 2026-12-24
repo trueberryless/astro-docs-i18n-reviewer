@@ -220,7 +220,11 @@ interface LinkCommentOptions {
 }
 
 type LinkIssueKind =
-  "absolute" | "anchor" | "locale" | "mdn" | "trailing-slash";
+  | "absolute"
+  | "anchor"
+  | "locale"
+  | "mdn"
+  | "trailing-slash";
 
 interface LinkIssue {
   column: number;

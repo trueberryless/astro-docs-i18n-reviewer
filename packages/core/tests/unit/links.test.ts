@@ -37,15 +37,23 @@ describe("getLinkComments", () => {
   });
 
   test("reports links to other locales with a suggestion", () => {
-    const [comment] = getComments("Ver [rutas](/en/guides/routing/) y [más](/fr/).");
+    const [comment] = getComments(
+      "Ver [rutas](/en/guides/routing/) y [más](/fr/)."
+    );
 
-    expect(comment?.body).toContain("Internal link to `/en/` found — please update it to `/es/`.");
-    expect(comment?.body).toContain("```suggestion\nVer [rutas](/es/guides/routing/) y [más](/fr/).\n```");
+    expect(comment?.body).toContain(
+      "Internal link to `/en/` found — please update it to `/es/`."
+    );
+    expect(comment?.body).toContain(
+      "```suggestion\nVer [rutas](/es/guides/routing/) y [más](/fr/).\n```"
+    );
     expect(comment?.body).toContain("This occurs 2 times");
   });
 
   test("reports links in HTML attributes", () => {
-    expect(getComments('<LinkCard href="/en/guides/routing/" />')).toHaveLength(1);
+    expect(getComments('<LinkCard href="/en/guides/routing/" />')).toHaveLength(
+      1
+    );
   });
 
   test("reports links without a locale", () => {
@@ -53,14 +61,20 @@ describe("getLinkComments", () => {
       siteUrl: "https://starlight.astro.build",
     });
 
-    expect(comment?.body).toContain("`/guides/i18n/` doesn't start with `/es/`");
+    expect(comment?.body).toContain(
+      "`/guides/i18n/` doesn't start with `/es/`"
+    );
     expect(comment?.body).toContain("Ver [guías](/es/guides/i18n/).");
   });
 
   test("reports absolute links to the docs site", () => {
-    const [comment] = getComments("Ver [rutas](https://docs.astro.build/en/guides/routing/#rutas).");
+    const [comment] = getComments(
+      "Ver [rutas](https://docs.astro.build/en/guides/routing/#rutas)."
+    );
 
-    expect(comment?.body).toContain("instead of the full `https://docs.astro.build` URL");
+    expect(comment?.body).toContain(
+      "instead of the full `https://docs.astro.build` URL"
+    );
     expect(comment?.body).toContain("Ver [rutas](/es/guides/routing/#rutas).");
   });
 
@@ -72,7 +86,11 @@ describe("getLinkComments", () => {
   });
 
   test("reports fragments that don't match a heading of the page", () => {
-    const content = ["## Rutas dinámicas", "", "Ver [rutas](#dynamic-routes)."].join("\n");
+    const content = [
+      "## Rutas dinámicas",
+      "",
+      "Ver [rutas](#dynamic-routes).",
+    ].join("\n");
 
     const comments = getComments(content);
 
@@ -82,18 +100,26 @@ describe("getLinkComments", () => {
   });
 
   test("ignores lines outside the added lines", () => {
-    expect(getComments("Ver [rutas](/en/).", { addedLines: new Set([2]) })).toEqual([]);
+    expect(
+      getComments("Ver [rutas](/en/).", { addedLines: new Set([2]) })
+    ).toEqual([]);
   });
 });
 
 describe("slugifyHeading", () => {
   test("slugifies headings like the docs sites", () => {
-    expect(slugifyHeading("Display unprocessed images with the HTML `<img>` tag")).toBe(
-      "display-unprocessed-images-with-the-html-img-tag"
-    );
+    expect(
+      slugifyHeading("Display unprocessed images with the HTML `<img>` tag")
+    ).toBe("display-unprocessed-images-with-the-html-img-tag");
     expect(slugifyHeading("<Code />")).toBe("code-");
-    expect(slugifyHeading("Aktualisierungs&shy;anleitungen")).toBe("aktualisierungsanleitungen");
-    expect(slugifyHeading("[Astro DB](/es/guides/astro-db/) y más")).toBe("astro-db-y-más");
-    expect(slugifyHeading("変更: scriptとstyleタグ")).toBe("変更-scriptとstyleタグ");
+    expect(slugifyHeading("Aktualisierungs&shy;anleitungen")).toBe(
+      "aktualisierungsanleitungen"
+    );
+    expect(slugifyHeading("[Astro DB](/es/guides/astro-db/) y más")).toBe(
+      "astro-db-y-más"
+    );
+    expect(slugifyHeading("変更: scriptとstyleタグ")).toBe(
+      "変更-scriptとstyleタグ"
+    );
   });
 });

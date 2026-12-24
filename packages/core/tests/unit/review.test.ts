@@ -17,7 +17,7 @@ describe("reviewTranslationFile", () => {
         ruleset,
         siteUrl: "https://docs.astro.build",
         translatedContent: "## Hallo",
-      }),
+      })
     ).toEqual({
       comments: [],
       filename: "src/content/docs/de/index.md",

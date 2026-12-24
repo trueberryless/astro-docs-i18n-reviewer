@@ -8,7 +8,7 @@ describe("stripNonProseContent", () => {
       "import Foo from '~/components/Foo.astro';",
       "Some `inline code` and a [link](/en/guide/).",
       '<TabItem label="routing">',
-      "```js title=\"file.js\"",
+      '```js title="file.js"',
       "const a = 1;",
       "```",
     ].join("\n");
@@ -16,7 +16,7 @@ describe("stripNonProseContent", () => {
     const stripped = stripNonProseContent(content);
 
     expect(stripped.split("\n").map((line) => line.length)).toEqual(
-      content.split("\n").map((line) => line.length),
+      content.split("\n").map((line) => line.length)
     );
   });
 
@@ -46,7 +46,7 @@ describe("stripNonProseContent", () => {
         "```js",
         "routing();",
         "```",
-      ].join("\n"),
+      ].join("\n")
     );
 
     expect(stripped).not.toContain("Foo");
@@ -70,7 +70,14 @@ describe("stripCodeContent", () => {
 describe("stripNonProseContent with non-prose Markdown", () => {
   test("blanks frontmatter values except translatable ones", () => {
     const stripped = stripNonProseContent(
-      ["---", "title: Integrations", "type: integration", "sidebar:", "  label: Integrations", "---"].join("\n")
+      [
+        "---",
+        "title: Integrations",
+        "type: integration",
+        "sidebar:",
+        "  label: Integrations",
+        "---",
+      ].join("\n")
     ).split("\n");
 
     expect(stripped[1]?.trim()).toBe("Integrations");
@@ -96,6 +103,8 @@ describe("stripNonProseContent with non-prose Markdown", () => {
   });
 
   test("blanks code blocks opened on a list item line", () => {
-    expect(stripNonProseContent('1.  ```md title="page.md"\n    "quoted"\n    ```')).not.toContain("quoted");
+    expect(
+      stripNonProseContent('1.  ```md title="page.md"\n    "quoted"\n    ```')
+    ).not.toContain("quoted");
   });
 });
