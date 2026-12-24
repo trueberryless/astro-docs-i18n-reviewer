@@ -24,13 +24,20 @@ describe("getStructureComments", () => {
       .replace("title: Routing", "title: Enrutamiento")
       .replace("Learn how routing works.", "Aprende cómo funciona.");
 
-    expect(getStructureComments(original, translated, "file.md", undefined)).toEqual([]);
+    expect(
+      getStructureComments(original, translated, "file.md", undefined)
+    ).toEqual([]);
   });
 
   test("reports translated frontmatter property names", () => {
     const translated = translation.replace("title:", "título:");
 
-    const comments = getStructureComments(original, translated, "file.md", undefined);
+    const comments = getStructureComments(
+      original,
+      translated,
+      "file.md",
+      undefined
+    );
 
     expect(comments).toHaveLength(1);
     expect(comments[0]?.line).toBe(2);
@@ -40,7 +47,10 @@ describe("getStructureComments", () => {
   test("reports an untranslated description", () => {
     const quoted = getStructureComments(
       original,
-      original.replace("description: Learn how routing works.", 'description: "Learn how routing works."'),
+      original.replace(
+        "description: Learn how routing works.",
+        'description: "Learn how routing works."'
+      ),
       "file.md",
       new Set([3])
     );
@@ -54,7 +64,12 @@ describe("getStructureComments", () => {
       .replace("<Tabs>", "<Pestañas>")
       .replace('slot="npm"', 'slot="paquete"');
 
-    const comments = getStructureComments(original, translated, "file.md", undefined);
+    const comments = getStructureComments(
+      original,
+      translated,
+      "file.md",
+      undefined
+    );
 
     expect(comments.map(({ line }) => line)).toEqual([6, 7]);
   });
@@ -62,6 +77,8 @@ describe("getStructureComments", () => {
   test("ignores lines outside the added lines", () => {
     const translated = original.replace("<Tabs>", "<Pestañas>");
 
-    expect(getStructureComments(original, translated, "file.md", new Set([2]))).toEqual([]);
+    expect(
+      getStructureComments(original, translated, "file.md", new Set([2]))
+    ).toEqual([]);
   });
 });

@@ -12,14 +12,14 @@ const comment = "// This comment explains what the following code does";
 describe("getUntranslatedContentComments", () => {
   test("reports prose and code comments identical to the original", () => {
     const content = ["# Title", "", prose, "", "```js", comment, "```"].join(
-      "\n",
+      "\n"
     );
 
     const comments = getUntranslatedContentComments(
       content,
       content,
       "file.md",
-      undefined,
+      undefined
     );
 
     expect(comments.map(({ line }) => line)).toEqual([3, 6]);
@@ -27,7 +27,7 @@ describe("getUntranslatedContentComments", () => {
 
   test("ignores lines outside the added lines", () => {
     expect(
-      getUntranslatedContentComments(prose, prose, "file.md", new Set([2])),
+      getUntranslatedContentComments(prose, prose, "file.md", new Set([2]))
     ).toEqual([]);
   });
 
@@ -37,15 +37,19 @@ describe("getUntranslatedContentComments", () => {
         "Short line.",
         "Short line.",
         "file.md",
-        undefined,
-      ),
+        undefined
+      )
     ).toEqual([]);
   });
 });
 
 describe("isLikelySentenceCaseHeading", () => {
   test("detects sentence case headings", () => {
-    expect(isLikelySentenceCaseHeading("Display unprocessed images with the HTML tag")).toBe(true);
+    expect(
+      isLikelySentenceCaseHeading(
+        "Display unprocessed images with the HTML tag"
+      )
+    ).toBe(true);
     expect(isLikelySentenceCaseHeading("Visual Studio Code")).toBe(false);
     expect(isLikelySentenceCaseHeading("`getCollection()`")).toBe(false);
   });
@@ -56,7 +60,12 @@ describe("getUntranslatedContentComments with headings", () => {
     const original = "## Display images from a folder\n\n## Visual Studio Code";
 
     expect(
-      getUntranslatedContentComments(original, original, "file.md", undefined).map(({ body }) => body)
+      getUntranslatedContentComments(
+        original,
+        original,
+        "file.md",
+        undefined
+      ).map(({ body }) => body)
     ).toEqual([expect.stringContaining("heading appears untranslated")]);
   });
 });

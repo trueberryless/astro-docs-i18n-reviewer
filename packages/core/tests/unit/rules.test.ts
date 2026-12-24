@@ -1,10 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  getRuleComments,
-  getRuleMatches,
-  matchWord,
-} from "../../libs/rules";
+import { getRuleComments, getRuleMatches, matchWord } from "../../libs/rules";
 import { stripNonProseContent } from "../../libs/strip";
 import { commonPatterns } from "../../rules";
 
@@ -34,11 +30,11 @@ describe("getRuleComments", () => {
       content,
       stripNonProseContent(content),
       [pattern],
-      { addedLines: undefined, path: "file.md" },
+      { addedLines: undefined, path: "file.md" }
     );
 
     expect(comment?.body).toContain(
-      "```suggestion\nUse `Github` or GitHub.\n```",
+      "```suggestion\nUse `Github` or GitHub.\n```"
     );
   });
 
@@ -66,7 +62,6 @@ describe("getRuleComments", () => {
   });
 });
 
-
 describe("matchWord", () => {
   test("matches whole words containing non-ASCII letters", () => {
     const regex = matchWord("wdrożyć");
@@ -83,7 +78,13 @@ describe("matchWord", () => {
 
 describe("commonPatterns", () => {
   test("reports translated aside types in any language", () => {
-    const content = [":::tip[Título]", ":::consejo", "::::注意", ":::note", ":::"].join("\n");
+    const content = [
+      ":::tip[Título]",
+      ":::consejo",
+      "::::注意",
+      ":::note",
+      ":::",
+    ].join("\n");
 
     const comments = getRuleComments(content, content, commonPatterns, {
       addedLines: undefined,
