@@ -27,6 +27,9 @@ const MARKDOWN_EXTENSION_RE = /\.mdx?$/;
 
 const LOCALES = new Set([DEFAULT_LOCALE, ...LANGUAGES.keys()]);
 
+// GitHub's secondary rate limits penalize many concurrent requests; each file takes two.
+const FILE_BATCH_SIZE = 4;
+
 export async function runTranslationReview({
   githubToken,
   prUrlOrNumber,
@@ -40,7 +43,7 @@ export async function runTranslationReview({
     fetchPullRequestFiles(octokit, details),
   ]);
 
-  const fileReports: FileCheckResult[] = [];
+  const translations = [];
   const unsupportedLocales = new Set<string>();
 
   for (const file of files) {
@@ -55,26 +58,42 @@ export async function runTranslationReview({
       continue;
     }
 
-    const [translatedContent, originalContent] = await Promise.all([
-      fetchFileContent(octokit, details, file.filename, pullRequest.head.sha),
-      fetchFileContent(
-        octokit,
-        details,
-        repoConfig.getOriginalPath(file.filename),
-        pullRequest.base.sha
-      ),
-    ]);
+    translations.push({ file, ruleset });
+  }
 
-    fileReports.push(
-      reviewTranslationFile({
-        originalContent,
-        patch: file.patch,
-        path: file.filename,
-        ruleset,
-        siteUrl: repoConfig.siteUrl,
-        translatedContent: translatedContent ?? "",
+  const fileReports: FileCheckResult[] = [];
+
+  for (let start = 0; start < translations.length; start += FILE_BATCH_SIZE) {
+    const batch = translations.slice(start, start + FILE_BATCH_SIZE);
+    const batchReports = await Promise.all(
+      batch.map(async ({ file, ruleset }) => {
+        const [translatedContent, originalContent] = await Promise.all([
+          fetchFileContent(
+            octokit,
+            details,
+            file.filename,
+            pullRequest.head.sha
+          ),
+          fetchFileContent(
+            octokit,
+            details,
+            repoConfig.getOriginalPath(file.filename),
+            pullRequest.base.sha
+          ),
+        ]);
+
+        return reviewTranslationFile({
+          originalContent,
+          patch: file.patch,
+          path: file.filename,
+          ruleset,
+          siteUrl: repoConfig.siteUrl,
+          translatedContent: translatedContent ?? "",
+        });
       })
     );
+
+    fileReports.push(...batchReports);
   }
 
   return {
